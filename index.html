@@ -1,30 +1,30 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>CAT FLY — The Orange One</title>
+<title>Scientist reveal the Hi — made by canxinc</title>
 <style>
-:root{--ink:#4b2519;--cream:#fff2d8;--orange:#f3a34f;--deep:#a84e28}
+:root{--ink:#241b17;--cream:#f4ead8;--orange:#d98b4a;--deep:#51352a}
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f7b76c;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink)}
 body{display:grid;place-items:center}
-#game{position:relative;width:min(100vw,520px);height:min(100dvh,850px);overflow:hidden;background:linear-gradient(#f7c77f,#f4a65d 58%,#e98748);box-shadow:0 18px 70px #6b351f55;isolation:isolate}
+#game{position:relative;width:min(100vw,520px);height:min(100dvh,850px);overflow:hidden;background:#d99a61;box-shadow:0 12px 40px #2b1c1640;isolation:isolate}
 canvas{display:block;width:100%;height:100%;touch-action: manipulation}
 .hud{position:absolute;inset:0;pointer-events:none;display:flex;justify-content:space-between;align-items:flex-start;padding:18px;color:#fff9e9;text-shadow:0 3px 8px #71371d88;font-weight:900;letter-spacing:.04em}
 .hud .score{font-size:clamp(34px,9vw,54px);line-height:1}
 .hud .right{text-align:right;font-size:12px;line-height:1.55}
-.panel{position:absolute;inset:0;display:grid;place-items:center;padding:24px;background:linear-gradient(#7a3a2222,#57251255);backdrop-filter:blur(3px)}
-.card{width:min(100%,370px);padding:27px 24px 24px;border:3px solid #fff3d4;border-radius:28px;background:#fff0d9f2;box-shadow:0 15px 0 #9d4c2b55,0 24px 60px #57251255;text-align:center}
-.logo{font-size:clamp(36px,10vw,52px);font-weight:1000;letter-spacing:-.07em;line-height:.9;color:#b9572b;text-shadow:2px 3px 0 #ffd28b}
-.sub{font-size:12px;font-weight:900;letter-spacing:.2em;color:#a35a35;margin:10px 0 17px}
-.preview{width:120px;height:120px;border-radius:50%;object-fit:cover;border:6px solid #fff8e9;box-shadow:0 5px 0 #d78a4d;margin:0 auto 15px;display:block}
+.panel{position:absolute;inset:0;display:grid;place-items:center;padding:22px;background:#1b1714a8;}
+.card{width:min(100%,350px);padding:24px 22px 22px;border:2px solid #35251d;border-radius:8px;background:#eee1c9;box-shadow:7px 7px 0 #34251d;text-align:center}
+.logo{font-size:clamp(27px,7vw,39px);font-weight:950;letter-spacing:-.055em;line-height:1;color:#35251d;text-shadow:2px 2px 0 #d9a36d}
+.sub{font-size:10px;font-weight:800;letter-spacing:.18em;color:#8b6348;margin:9px 0 17px}
+.preview{width:112px;height:112px;border-radius:4px;object-fit:cover;border:3px solid #35251d;box-shadow:4px 4px 0 #c18a59;margin:0 auto 15px;display:block}
 p{margin:8px 0 16px;font-weight:650;color:#78442c;line-height:1.45}
-input{width:100%;border:2px solid #e5a56c;background:#fffaf0;border-radius:14px;padding:14px 15px;font:700 16px system-ui;color:#62351f;outline:none;text-align:center}
+input{width:100%;border:2px solid #8e6a4e;background:#f8f0e2;border-radius:3px;padding:13px 15px;font:700 15px system-ui;color:#35251d;outline:none;text-align:center}
 input:focus{border-color:#b9572b;box-shadow:0 0 0 3px #f4c18b88}
-button{border:0;border-radius:15px;background:#bd592e;color:white;font:900 16px system-ui;letter-spacing:.06em;padding:14px 22px;width:100%;margin-top:12px;box-shadow:0 5px 0 #85391f;cursor:pointer}
-button:active{transform:translateY(3px);box-shadow:0 2px 0 #85391f}
-.small{font-size:11px;color:#a36a4a;margin-top:14px}
+button{border:2px solid #35251d;border-radius:4px;background:#b75c35;color:#fff4df;font:900 14px system-ui;letter-spacing:.08em;padding:14px 22px;width:100%;margin-top:12px;box-shadow:4px 4px 0 #35251d;cursor:pointer}
+button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #35251d}
+.small{font-size:10px;color:#87664e;margin-top:14px}
 .hidden{display:none!important}
 #toast{position:absolute;left:50%;top:18%;transform:translateX(-50%);background:#fff1d9e8;padding:8px 15px;border-radius:20px;font-size:12px;font-weight:900;color:#9e4b28;pointer-events:none;opacity:0;transition:opacity .2s}
 </style>
@@ -32,25 +32,25 @@ button:active{transform:translateY(3px);box-shadow:0 2px 0 #85391f}
 <body>
 <div id="game">
  <canvas id="c" aria-label="Cat Fly Spiel"></canvas>
- <div class="hud"><div><div class="score" id="score">0</div><div style="font-size:10px">MAUNZ-PUNKTE</div></div><div class="right"><div id="player">GAST</div><div>BEST: <span id="best">0</span></div></div></div>
- <div id="toast">MIAU!</div>
+ <div class="hud"><div><div class="score" id="score">0</div><div style="font-size:10px">SCORE</div></div><div class="right"><div id="player">GUEST</div><div>BEST: <span id="best">0</span></div></div></div>
+ <div id="toast">NICE!</div>
  <section class="panel" id="start">
   <div class="card">
-   <div class="logo">CAT FLY</div><div class="sub">THE ORANGE ONE</div>
+   <div class="logo">CAT FLY</div><div class="sub">MADE BY CANXINC</div>
    <img class="preview" id="preview" alt="Die orange Katze">
-   <p>Flieg durch die Pfoten-Lücken.<br>Tippe oder drücke <b>Leertaste</b>, um zu flattern!</p>
-   <input id="username" maxlength="14" placeholder="Dein Username" autocomplete="nickname">
-   <button id="play">LOS, KATZE!</button>
-   <div class="small">Ein Leben. Viele Maunzer. Dein Highscore bleibt gespeichert.</div>
+   <p>Dodge the paws. Tap or press <b>Space</b> to flap.</p>
+   <input id="username" maxlength="14" placeholder="Your username" autocomplete="nickname">
+   <button id="play">START GAME</button>
+   <div class="small">One life. Beat your best. Your best score is saved on this device.</div>
   </div>
  </section>
  <section class="panel hidden" id="over">
   <div class="card">
-   <div class="logo">MIAU. AUS.</div><div class="sub">DAS WAR KNAPP.</div>
+   <div class="logo">GAME OVER</div><div class="sub">ONE MORE TRY?</div>
    <img class="preview" id="overpic" alt="Überraschte Katze">
-   <p id="result">Du hast 0 Maunz-Punkte gesammelt.</p>
-   <button id="again">NOCH EIN FLUG</button>
-   <div class="small">Tipp: Kleine, regelmäßige Flatterer helfen!</div>
+   <p id="result">You scored 0 points.</p>
+   <button id="again">PLAY AGAIN</button>
+   <div class="small">Tip: Short taps give you more control.</div>
   </div>
  </section>
 </div>
@@ -62,7 +62,7 @@ document.getElementById('overpic').src=CAT;
 const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');
 const scoreEl=document.getElementById('score'),bestEl=document.getElementById('best'),playerEl=document.getElementById('player');
 const startPanel=document.getElementById('start'),overPanel=document.getElementById('over'),nameInput=document.getElementById('username');
-let W=0,H=0,dpr=1,state='menu',name='GAST',score=0,best=0,frame=0,last=0,world=0,catY=0,vy=0,pipes=[],particles=[],toastTimer=0;
+let W=0,H=0,dpr=1,state='menu',name='GUEST',score=0,best=0,frame=0,last=0,world=0,catY=0,vy=0,pipes=[],particles=[],toastTimer=0;
 try{best=Number(localStorage.getItem('catfly-best')||0)}catch(e){}
 bestEl.textContent=best;
 function resize(){const r=document.getElementById('game').getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
@@ -108,7 +108,7 @@ function drawPlayer(){ctx.save();ctx.translate(W*.29,catY);ctx.rotate(Math.max(-
 function spawn(){let gap=Math.max(150,H*.23);let top=85+Math.random()*(H-gap-210);pipes.push({x:W+30,top,gap,passed:false})}
 function burst(){for(let i=0;i<8;i++)particles.push({x:W*.29,y:catY,vx:(Math.random()-.5)*4,vy:(Math.random()-.5)*4,life:28})}
 function update(dt){let step=Math.min(dt/16.67,2);world+=2.2*step;frame+=step;
- if(state==='playing'){vy+=.42*step;catY+=vy*step;if(frame%94<step)spawn();for(let p of pipes){p.x-=2.7*step;if(!p.passed&&p.x+64<W*.29-25){p.passed=true;score++;scoreEl.textContent=score;if(score%5===0)showToast('MIAU! +5 STYLE');}}
+ if(state==='playing'){vy+=.42*step;catY+=vy*step;if(frame%94<step)spawn();for(let p of pipes){p.x-=2.7*step;if(!p.passed&&p.x+64<W*.29-25){p.passed=true;score++;scoreEl.textContent=score;if(score%5===0)showToast('NICE FLIGHT');}}
  pipes=pipes.filter(p=>p.x>-90);
  let hit=catY<25||catY>H-93;
  for(let p of pipes){let cx=W*.29,cy=catY;if(cx+23>p.x&&cx-23<p.x+64&&(cy-23<p.top||cy+23>p.top+p.gap))hit=true}
@@ -120,14 +120,14 @@ function render(t){ctx.clearRect(0,0,W,H);background(t);
  for(let p of pipes)drawObstacle(p);
  if(state!=='menu')drawPlayer();else{drawCatFace(W*.5,H*.56,1.35,.8)}
  for(let a of particles){ctx.globalAlpha=a.life/28;ctx.fillStyle='#fff1d7';ctx.beginPath();ctx.arc(a.x,a.y,3,0,7);ctx.fill()}ctx.globalAlpha=1;
- if(state==='ready'){ctx.fillStyle='#fff5df';ctx.font='900 16px system-ui';ctx.textAlign='center';ctx.fillText('TIPPE ZUM STARTEN',W/2,H*.76)}
+ if(state==='ready'){ctx.fillStyle='#fff5df';ctx.font='900 16px system-ui';ctx.textAlign='center';ctx.fillText('TAP TO START',W/2,H*.76)}
 }
 function loop(t){let dt=last?Math.min(t-last,34):16;last=t;update(dt);render(t);requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 function flap(){if(state==='ready'){state='playing';vy=-6.5;return}if(state==='playing'){vy=-6.5;burst()}}
-function start(){name=(nameInput.value.trim()||'GAST').slice(0,14);playerEl.textContent=name.toUpperCase();score=0;scoreEl.textContent='0';pipes=[];particles=[];frame=0;catY=H*.46;vy=0;state='ready';startPanel.classList.add('hidden');overPanel.classList.add('hidden');flap()}
+function start(){name=(nameInput.value.trim()||'GUEST').slice(0,14);playerEl.textContent=name.toUpperCase();score=0;scoreEl.textContent='0';pipes=[];particles=[];frame=0;catY=H*.46;vy=0;state='ready';startPanel.classList.add('hidden');overPanel.classList.add('hidden');flap()}
 function endGame(){if(state!=='playing')return;state='over';if(score>best){best=score;bestEl.textContent=best;try{localStorage.setItem('catfly-best',best)}catch(e){}}
- document.getElementById('result').textContent=name+', du hast '+score+' Maunz-Punkt'+(score===1?'':'e')+' gesammelt!';overPanel.classList.remove('hidden')}
+ document.getElementById('result').textContent=name+', du hast '+score+' point'+(score===1?'':'s')+' scored!';overPanel.classList.remove('hidden')}
 function showToast(s){let el=document.getElementById('toast');el.textContent=s;el.style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.opacity=0,700)}
 document.getElementById('play').addEventListener('click',start);
 document.getElementById('again').addEventListener('click',start);
